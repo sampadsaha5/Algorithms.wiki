@@ -1,4 +1,4 @@
-#**** About Me
+# About Me
 
 ## Basic Information
 
@@ -15,7 +15,7 @@
 
 My name is Sampad Kumar Saha, a second year undergraduate student at IIT Kharagpur, India. I am pursuing a degree in Mathematics and Computing. I was very much interested in learning Mathematics since my high schools. After joining the university,I got the exposed towards the field of Computer Science. I have taken courses like Probability and Statistics, Discrete Mathematics, Advanced Engineering Mathematics, Numerical Methods ,Mechanics of Materials, Programming and Data Stuctures and Design and Analysis of algorithm.
 
-# **** Programming Details  
+# Programming Details  
 
 ## Platform
 
@@ -36,7 +36,7 @@ I was introduced to Sympy by Abinash Meher. I have started contributing to Sympy
  
 Here is the [link](https://github.com/sympy/sympy/pulls?utf8=%E2%9C%93&q=is%3Apr+author%3Asampadsaha5) to all my contributions to Sympy.  
 
-# ****The Project   
+# The Project   
 
 ## Overview  
 
@@ -58,6 +58,6 @@ lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ip
 
 
 
-# **** Timeline  
+# Timeline  
 
 lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipstav lorem ipsum dolar ipstalorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta
