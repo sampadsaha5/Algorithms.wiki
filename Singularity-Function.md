@@ -42,7 +42,13 @@ Here is the [link](https://github.com/sympy/sympy/pulls?utf8=%E2%9C%93&q=is%3Apr
 
  lorem ipsum dolar ipsta  lorem ipsum dolar ipsta lorem ipsum dolar ipstalorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipstalorem ipsum dolar ipstalorem ipsum dolar ipsta  
 
+## Motivation  
 
+lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipstalorem ipsum dolar ipsta lorem ipsum dolar ipsta  
+
+## The Plan and Prototype  
+
+lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipstalorem ipsum dolar ipsta lorem ipsum dolar ipstalorem ipsum dolar ipstalorem ipsum dolar ipsta   
 
 
 
