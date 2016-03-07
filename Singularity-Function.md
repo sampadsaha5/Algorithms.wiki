@@ -32,5 +32,20 @@ For nearly one year I have started learning object oriented programming and then
 
 ## Contribution to Sympy
 
-I was introduced to Sympy by Abinash Meher. I have started contributing to Sympy by fixing easy-to-fix bugs. I have been learning a lot from this great community. One of the coolest features of Sympy is that it has smooth transition between symbolic and numeric work.
-Here is the [link](https://github.com/sympy/sympy/pulls?utf8=%E2%9C%93&q=is%3Apr+author%3Asampadsaha5) to all my contributions to Sympy.
+I was introduced to Sympy by Abinash Meher. I have started contributing to Sympy by fixing easy-to-fix bugs. I have been learning a lot from this great community. Sympy has smooth transition between symbolic and numeric world. Sympy objects can be easily used to create symbolic mathematical expressions to compute limits, integrals, derivatives and to solve equations very efficiently. Its large number of modules provides succor to tackle almost every mathematical problems.   
+ 
+Here is the [link](https://github.com/sympy/sympy/pulls?utf8=%E2%9C%93&q=is%3Apr+author%3Asampadsaha5) to all my contributions to Sympy.  
+
+# The Project   
+
+## Overview  
+
+ lorem ipsum dolar ipsta  lorem ipsum dolar ipsta lorem ipsum dolar ipstalorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipstalorem ipsum dolar ipstalorem ipsum dolar ipsta  
+
+
+
+
+
+# Timeline  
+
+lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipstav lorem ipsum dolar ipstalorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta
