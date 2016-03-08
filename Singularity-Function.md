@@ -51,10 +51,14 @@ My proposal aims to add a module to Sympy to represent a Singularity Function an
 
 ## Motivation  
 
-Singularity Functions are one of the most important functions which are used in many aspects of science. We use these functions to solve beam bending problems in mechanics , for circuital analysis in electronics , for synthesizing different waveforms in communications. But      
-- beam bending
-- Circuital analysis
--Synthesize different wave forms
+Singularity Functions are one of the most important functions which are used in many aspects of science. We use these functions to :  
+
+- Solve beam bending problems in mechanics     
+- Circuital analysis in electronics   
+- Synthesizing different waveforms in communications.  
+
+But in all these engineering aspects the use of manual calculations is advocated which is very error prone. Sometimes people use small simple functions and many assumptions to promote manual calculations with ease but by this way the problems becomes an over-simplified models which cannot adequately portray physical systems.    
+
 
 ## Theory  
 
