@@ -78,4 +78,4 @@ lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ip
 
 # References  
 
-[Beam Equation Using Singularity Functions](https://www.civil.iitb.ac.in/~sghosh/CE327/singularity-1.pdf)
+[Enhanced Student Learning in Engineering Courses with CAS Technology](http://cei.ust.hk/files/public/sympo/2007/paper_r13-thomashu.pdf)
