@@ -72,7 +72,7 @@ Out[1] : 3⋅<x - a>  + 4⋅<x - b>  - 5⋅<x - c>
 <br/>
 
 
-`singularityFunc` would be more handy and simpler than `Piecewise`.
+`singularityFunc` would be more handy and simpler to use than `Piecewise`.
 
 
 My proposal aims to add a module to Sympy to represent a Singularity Function and implement different mathematical operations along with a documentation citing examples of using this module for solving beam bending problems.  
@@ -93,7 +93,7 @@ The best way to tackle this issue would be by implementing a full fledged comput
 
 
 ## Theory  
- A function is said to be singular if either of following statement is true:
+ A function is said to be singular if either of the following statements is true:
 - The function is discontinous  
 - The derivative of the function is discontinous.  
 
@@ -106,7 +106,57 @@ Mathematically, we can represent it as:
              ⎪   0       for x < a
              ⎩                    
 ```
+<br/>
 
+The Singularity Functions lies in the class of Discontinuity Functions. Here, at point `a` discontinuity occurs.  
+
+The integer `n` in the left hand side is not an exponent in the usual sense but an index which depicts the singularity strength. It actually characterizes the kind of discontinuity. For example :-
+
+- Doublet Function  
+```    
+            -2
+     <x - a>
+```
+
+- Dirac Delta Function
+```    
+            -1
+     <x - a>
+```
+
+- Step Function
+```    
+            0
+     <x - a>
+```
+
+- Ramp Function
+```    
+            1
+     <x - a>
+```
+
+- Parabolic Ramp Function
+```    
+            2
+     <x - a>
+```
+
+- n-th Order Ramp Function (For `n>=0`)
+```    
+            n
+     <x - a>
+```
+
+The brackets used `< >` for the notation of a Singularity Function is known as Macauley bracket.
+ 
+The Singularity Functions acts as a Mathematical Switch. For `x >= a` the Switch turns ON i.e. `1`  and for `x < a` the Switch turns OFF i.e. `0` . 
+
+
+
+
+
+Singularity Functions are exposed to addition, substraction, integration and differentiation.
 
 
 ## The Plan and Prototype  
@@ -122,3 +172,4 @@ lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ip
 # References  
 
 [Enhanced Student Learning in Engineering Courses with CAS Technology](http://cei.ust.hk/files/public/sympo/2007/paper_r13-thomashu.pdf)
+[Beam Deflections by Discontinuity Functions](http://www.colorado.edu/engineering/CAS/courses.d/Structures.d/IAST.Lect12.d/IAST.Lect12.pdf)
