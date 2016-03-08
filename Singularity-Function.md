@@ -54,10 +54,12 @@ My proposal aims to add a module to Sympy to represent a Singularity Function an
 Singularity Functions are one of the most important functions which are used in many aspects of science. We use these functions to :  
 
 - Solve beam bending problems in mechanics     
-- Circuital analysis in electronics   
-- Synthesizing different waveforms in communications.  
+- Circuital analysis in electronic models   
+- Synthesizing different waveforms in communication engineering.  
 
-But in all these engineering aspects the use of manual calculations is advocated which is very error prone. Sometimes people use small simple functions and many assumptions to promote manual calculations with ease but by this way the problems becomes an over-simplified models which cannot adequately portray physical systems.    
+But in all these engineering aspects the use of manual calculations is advocated which is very error prone. Sometimes people use small simple functions and many assumptions to promote manual calculations with ease but by this way the problems becomes an over-simplified models which cannot adequately portray physical systems.  
+
+The best way to tackle this issue would be by implementing a full fledged computer algebra system supporting all the mathematical functionality on Singularity Functions. In this way ,productivity would get significantly increased for solving problems that are more realistic and challenging, by giving more focus to the physical concepts rathen than delegating with the horrendous mathematics involved.    
 
 
 ## Theory  
