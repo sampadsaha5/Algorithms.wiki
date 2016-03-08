@@ -63,8 +63,11 @@ The best way to tackle this issue would be by implementing a full fledged comput
 
 
 ## Theory  
+ A function is said to be singular if either of following statement is true:
+- The function is discontinous  
+- The derivative of the function is discontinous.
 
-lorem ipsum dolar ipsta lorem ipsum dolar ipstalorem ipsum dolar ipstalorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipstalorem ipsum dolar ipsta lorem ipsum dolar ipsta
+
 
 ## The Plan and Prototype  
 
