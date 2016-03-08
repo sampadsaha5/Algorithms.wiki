@@ -66,11 +66,8 @@ Out[0] :  3⋅⎜⎨                    ⎟ + 4⋅⎜⎨                    ⎟ 
 ```
 In[1] : 3*singularityFunc(x, a, n)  + 4*singularityFunc(x, b, n) - 5*singularityFunc(x, c, n)
 
-            ⎛⎧       n            ⎞     ⎛⎧       n            ⎞     ⎛⎧       n            ⎞
-            ⎜⎪(x - a)    for x ≥ a⎟     ⎜⎪(x - k)    for x ≥ k⎟     ⎜⎪(x - m)    for x ≥ m⎟
-Out[1] :  3⋅⎜⎨                    ⎟ + 4⋅⎜⎨                    ⎟ - 5⋅⎜⎨                    ⎟
-            ⎜⎪    0      for x < a⎟     ⎜⎪    0      for x < k⎟     ⎜⎪    0      for x < m⎟
-            ⎝⎩                    ⎠     ⎝⎩                    ⎠     ⎝⎩                    ⎠
+                  n            n            n
+Out[1] : 3⋅<x - a>  + 4⋅<x - b>  - 5⋅<x - c> 
 ```
 <br/>
 
