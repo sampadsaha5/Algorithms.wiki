@@ -44,6 +44,39 @@ Sympy is a pure python library which provides a full featured computer algebra s
   
 We can use `Piecewise` for denoting a Singularity Function but it would be very complicated for the users to handle and perform complex operations using those functions.  
 
+For example : 
+
+* Using `Piecewise`:-
+
+```
+In[0] : 3*Piecewise(((x-a)**n,x>=a),(0,x<a)) + 4*Piecewise(((x-k)**n,x>=b),(0,x<b)) - 5*Piecewise(((x-m)**n,x>=c),(0,x<c))  
+
+            ⎛⎧       n            ⎞     ⎛⎧       n            ⎞     ⎛⎧       n            ⎞
+            ⎜⎪(x - a)    for x ≥ a⎟     ⎜⎪(x - b)    for x ≥ b⎟     ⎜⎪(x - c)    for x ≥ c⎟
+Out[0] :  3⋅⎜⎨                    ⎟ + 4⋅⎜⎨                    ⎟ - 5⋅⎜⎨                    ⎟
+            ⎜⎪    0      for x < a⎟     ⎜⎪    0      for x < b⎟     ⎜⎪    0      for x < c⎟
+            ⎝⎩                    ⎠     ⎝⎩                    ⎠     ⎝⎩                    ⎠
+```
+<br/>
+
+
+* Using `singularityFunc` (Method to be implement in Singularity Function module) :-
+
+
+```
+In[1] : 3*singularityFunc(x, a, n)  + 4*singularityFunc(x, b, n) - 5*singularityFunc(x, c, n)
+
+            ⎛⎧       n            ⎞     ⎛⎧       n            ⎞     ⎛⎧       n            ⎞
+            ⎜⎪(x - a)    for x ≥ a⎟     ⎜⎪(x - k)    for x ≥ k⎟     ⎜⎪(x - m)    for x ≥ m⎟
+Out[1] :  3⋅⎜⎨                    ⎟ + 4⋅⎜⎨                    ⎟ - 5⋅⎜⎨                    ⎟
+            ⎜⎪    0      for x < a⎟     ⎜⎪    0      for x < k⎟     ⎜⎪    0      for x < m⎟
+            ⎝⎩                    ⎠     ⎝⎩                    ⎠     ⎝⎩                    ⎠
+```
+<br/>
+
+
+`singularityFunc` would be more handy and simpler than `Piecewise`.
+
 
 My proposal aims to add a module to Sympy to represent a Singularity Function and implement different mathematical operations along with a documentation citing examples of using this module for solving beam bending problems.  
   
@@ -65,7 +98,17 @@ The best way to tackle this issue would be by implementing a full fledged comput
 ## Theory  
  A function is said to be singular if either of following statement is true:
 - The function is discontinous  
-- The derivative of the function is discontinous.
+- The derivative of the function is discontinous.  
+
+Mathematically, we can represent it as:
+
+``` 
+             ⎧       n           
+       n     ⎪(x - a)    for x ≥ a
+<x - a>   =  ⎨                    
+             ⎪   0       for x < a
+             ⎩                    
+```
 
 
 
