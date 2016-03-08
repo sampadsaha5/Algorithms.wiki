@@ -24,8 +24,8 @@ I am using Ubuntu 14.04 LTS as an operating system and Sublime Text as my primar
 ## Experience  
 
 I started learning programming about two years ago with the C language. Then I got introduced to Web Development and have developed some basic web applications.   
-* Web-Plotter
-* Sudoku<br/>
+* [Web-Plotter](https://github.com/sampadsaha5/Sudoku)
+* [Sudoku](https://github.com/sampadsaha5/Web-Plotter)<br/>
   
 For nearly one year I have started learning object oriented programming and then I got to know about python for being the most widely used high-level, general-purpose scripting language. Its dynamic type system and its pretty cool syntax allows me to express concepts in fewer lines of code.
 
@@ -51,7 +51,10 @@ My proposal aims to add a module to Sympy to represent a Singularity Function an
 
 ## Motivation  
 
-lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipstalorem ipsum dolar ipsta lorem ipsum dolar ipsta  
+Singularity Functions are one of the most important functions which are used in many aspects of science. We use these functions to solve beam bending problems in mechanics , for circuital analysis in electronics , for synthesizing different waveforms in communications. But      
+- beam bending
+- Circuital analysis
+-Synthesize different wave forms
 
 ## Theory  
 
@@ -65,4 +68,8 @@ lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ip
 
 # Timeline  
 
-lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipstav lorem ipsum dolar ipstalorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta
+lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipstav lorem ipsum dolar ipstalorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta  
+
+# References  
+
+[Beam Equation Using Singularity Functions](https://www.civil.iitb.ac.in/~sghosh/CE327/singularity-1.pdf)
