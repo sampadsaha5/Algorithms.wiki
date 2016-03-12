@@ -93,9 +93,7 @@ The best way to tackle this issue would be by implementing a full fledged comput
 
 
 ## Theory  
- A function is said to be singular if either of the following statements is true:
-- The function is discontinous  
-- The derivative of the function is discontinous.  
+### Discontinuity Functions  
 
 Mathematically, we can represent it as:
 
