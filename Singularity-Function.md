@@ -104,7 +104,9 @@ Mathematically, we can represent it as:
              ⎪   0       for x < a
              ⎩                    
 ```
-<br/>
+<br/>  
+
+Singularity functions are a class of discontinuous functions that contain singularities, i.e. they are discontinuous at their singular points.
 
 The Singularity Functions lies in the class of Discontinuity Functions. Here, at point `a` discontinuity occurs.  
 
