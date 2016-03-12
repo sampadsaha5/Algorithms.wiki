@@ -93,71 +93,96 @@ The best way to tackle this issue would be by implementing a full fledged comput
 
 
 ## Theory  
-### Discontinuity Functions  
+Singularity functions are a class of discontinuous functions that contain singularities, i.e. they are discontinuous at their singular points.    
 
-Mathematically, we can represent it as:
+Adopting MacAuley’s angle-brackets notation, we can represent a Singularity Function as:
+
+- For `n ≥ 0` : 
 
 ``` 
-             ⎧       n           
-       n     ⎪(x - a)    for x ≥ a
-<x - a>   =  ⎨                    
-             ⎪   0       for x < a
-             ⎩                    
+                    ⎧       n           
+              n     ⎪(x - a)    for x ≥ a
+f(x) = <x - a>   =  ⎨                                          
+                    ⎪   0       for x < a
+                    ⎩                    
+```  
+
+- For `n < 0`:  
 ```
-<br/>  
+       n
+<x - a>   is not a conventional function. It is a distribution or a limit of a sequence of functions.  
+```  
+  
+These functions exhibit strong singular behavior at `x = a`.   
+     
+For `n < 0` the integer `n` is not an exponent in the usual sense but an index which depicts the singularity strength. It actually characterizes the kind of discontinuity. Otherwise, for non-negetive integers it can be interpreted as an exponent. 
 
-Singularity functions are a class of discontinuous functions that contain singularities, i.e. they are discontinuous at their singular points.
-
-The Singularity Functions lies in the class of Discontinuity Functions. Here, at point `a` discontinuity occurs.  
-
-The integer `n` in the left hand side is not an exponent in the usual sense but an index which depicts the singularity strength. It actually characterizes the kind of discontinuity. For example :-
+The following are the most widely used Singularity Functions 
 
 - Doublet Function  
 ```    
             -2
-     <x - a>
+     <x - a>    ≡ Derivative of Dirac Delta Function
 ```
 
 - Dirac Delta Function
 ```    
             -1
-     <x - a>
+     <x - a>    ≡ Derivative of Step Function
 ```
 
 - Step Function
 ```    
-            0
-     <x - a>
+                  
+            0      ⎧1  for x ≥ a
+     <x - a>  =    ⎨
+                   ⎩0  for x < a
 ```
 
 - Ramp Function
 ```    
-            1
-     <x - a>
+            
+            1      ⎧x - a   for x ≥ a
+     <x - a>   =   ⎨                 
+                   ⎩  0     for x < a
+
 ```
 
 - Parabolic Ramp Function
 ```    
-            2
-     <x - a>
+                   ⎧       2           
+            2      ⎪(x - a)    for x ≥ a
+     <x - a>   =   ⎨                                          
+                   ⎪   0       for x < a
+                   ⎩                    
 ```
 
 - n-th Order Ramp Function (For `n>=0`)
 ```    
-            n
-     <x - a>
+                   ⎧       n           
+            n      ⎪(x - a)    for x ≥ a
+     <x - a>   =   ⎨                                          
+                   ⎪   0       for x < a
+                   ⎩                    
 ```
-
-The brackets used `< >` for the notation of a Singularity Function is known as Macauley bracket.
  
 The Singularity Functions acts as a Mathematical Switch. For `x >= a` the Switch turns ON i.e. `1`  and for `x < a` the Switch turns OFF i.e. `0` . 
-
-
-
-
-
-Singularity Functions are exposed to addition, substraction, integration and differentiation.
-
+  
+  
+Singularity Functions are exposed to addition, substraction, integration and differentiation.   
+     
+   
+### Integration  
+  
+```                                          
+                  ⎧       n + 1                                                 
+⌠                 ⎪<x - a>          for n ≤ 0
+⎮        n        ⎪
+⎮ <x - a>   dx =  ⎨       n + 1
+⌡                 ⎪<x - a> 
+                  ⎪─────────────    for n ≥ 0                                    
+                  ⎩    n + 1               
+```
 
 ## The Plan and Prototype  
 
