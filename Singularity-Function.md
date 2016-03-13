@@ -175,14 +175,23 @@ Singularity Functions are exposed to addition, substraction, integration and dif
 ### Integration  
   
 ```                                          
-                  ⎧       n + 1                                                 
+x                 ⎧       n + 1                                                 
 ⌠                 ⎪<x - a>          for n ≤ 0
 ⎮        n        ⎪
 ⎮ <x - a>   dx =  ⎨       n + 1
 ⌡                 ⎪<x - a> 
-                  ⎪─────────────    for n ≥ 0                                    
+-∞                ⎪─────────────    for n ≥ 0                                    
                   ⎩    n + 1               
 ```
+  
+### Differentiation  
+  
+```
+d  ⎛       n⎞               n-1
+── ⎜<x - a> ⎟  = n ⋅ <x - a>              For n > 0
+dx ⎝        ⎠
+```
+
 
 ## The Plan and Prototype  
 
@@ -197,4 +206,5 @@ lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ip
 # References  
 
 [Enhanced Student Learning in Engineering Courses with CAS Technology](http://cei.ust.hk/files/public/sympo/2007/paper_r13-thomashu.pdf)  
-[Beam Deflections by Discontinuity Functions](http://www.colorado.edu/engineering/CAS/courses.d/Structures.d/IAST.Lect12.d/IAST.Lect12.pdf)
+[Beam Deflections by Discontinuity Functions](http://www.colorado.edu/engineering/CAS/courses.d/Structures.d/IAST.Lect12.d/IAST.Lect12.pdf)  
+[Singularity Functions](http://www.ce.berkeley.edu/~coby/CE130/sing.pdf)  
