@@ -197,14 +197,6 @@ dx ⎝        ⎠
 
 lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipstalorem ipsum dolar ipsta lorem ipsum dolar ipstalorem ipsum dolar ipstalorem ipsum dolar ipsta   
 
-    In []: DifferentialOperator(Dx*x + 1)
-    Out []: DifferentialOperator(x*Dx + 2)
-
-    In []: DifferentialOperator(Dx*x + 1)*DifferentialOperator(x*Dx -1)
-    Out []: DifferentialOperator(x**2*Dx + 2*x*Dx -2)
-
-
-
 
 # Timeline  
 
