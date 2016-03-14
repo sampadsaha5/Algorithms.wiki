@@ -195,7 +195,17 @@ dx ⎝        ⎠
 
 ## The Plan and Prototype  
 
-lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipstalorem ipsum dolar ipsta lorem ipsum dolar ipstalorem ipsum dolar ipstalorem ipsum dolar ipsta   
+* Phase 1  
+   
+Implementation of class SingularityFunction  
+  
+* Phase 2   
+   
+Addition, Derivative, Integration  
+  
+* Phase 3    
+  
+
 
 
 # Timeline  
