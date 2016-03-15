@@ -199,13 +199,30 @@ dx ⎝        ⎠
    
 Implementation of class SingularityFunction  
   
-`Singularity Function` Would be taking a variable `x`, an offset `a`, a power `n` as arguments.  
+`SingularityFunction` Would be taking a variable `x`, an offset `a`, a power `n` as arguments. 
+  
+Adding a print function would make it print like the following.
+ 
 ```
 In []  : SingularityFunction(x ,a, n)
 Out [] :
        n
 <x - a>
-```  
+```   
+  
+We have a previously built `DiracDelta` and `Heaviside`. I will  be using both of them to represent a SingularityFunction. A psuedocode is as follows:
+
+```
+SingularityFunction(x, a, n):
+    if(n = -2):
+        # Doublet Function, derivative of DiracDelta Function
+        return diff(DiracDelta(x))
+    if(n = -1):
+        # DiracDelta Function
+        return DiracDelta(x)
+    if(n >= 0):
+        return (x - a)**n*Heaviside(x)
+``` 
   
 * Phase 2   
    
@@ -215,6 +232,7 @@ Addition, Derivative, Integration
   
 Adding the class DistributedLoad, PointLoad,Beam
   
+Beam : Length, E, I
 * Phase 4  
   
 Documenting examples  
