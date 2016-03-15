@@ -199,12 +199,25 @@ dx ⎝        ⎠
    
 Implementation of class SingularityFunction  
   
+`Singularity Function` Would be taking a variable `x`, an offset `a`, a power `n` as arguments.  
+```
+In []  : SingularityFunction(x ,a, n)
+Out [] :
+       n
+<x - a>
+```  
+  
 * Phase 2   
    
 Addition, Derivative, Integration  
   
 * Phase 3    
   
+Adding the class DistributedLoad, PointLoad,Beam
+  
+* Phase 4  
+  
+Documenting examples  
 
 
 
