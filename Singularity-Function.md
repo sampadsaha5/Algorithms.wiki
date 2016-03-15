@@ -195,9 +195,9 @@ dx ⎝        ⎠
 
 ## The Plan and Prototype  
 
-* Phase 1  
+* **Phase 1 Implementation of class SingularityFunction n** 
    
-Implementation of class SingularityFunction  
+ 
   
 `SingularityFunction` Would be taking a variable `x`, an offset `a`, a power `n` as arguments. 
   
@@ -224,13 +224,48 @@ SingularityFunction(x, a, n):
         return (x - a)**n*Heaviside(x)
 ``` 
   
-* Phase 2   
+* **Phase 2   Addition, Derivative, Integration** 
    
-Addition, Derivative, Integration  
   
-* Phase 3    
+    
+* **Phase 3  Adding the class DistributedLoad, PointLoad,Beam and plotting graph** 
+
+A different module would be created especially to deal with Beam Bending Problems.  
   
-Adding the class DistributedLoad, PointLoad,Beam
+Classes to be implemented :  
+  
+- `_Beam_`
+      1. Length   
+      2. Young's Modulus  
+      3. Moment of Inertia   
+      4. Apply()    
+  
+- `_DistributedLoad_`  
+      1. Start  
+      2. End  
+      3. Value  
+  
+- `_Point Load_`  
+      1. location  
+      2. Value
+     
+- `_Moment_`  
+      1. Location
+      2. Value
+
+
+
+         
+```  
+from sympy import Beam, DistributedLoad, PointLoad
+b = Beam(length=l)
+b.apply(DistrubutedLoad(start=l/2, end=l, value=w)
+b.apply(PointLoad(location=l/3, value=p)
+b.moment() # finds the moment vs x using singularity funcs in the background
+b.shear_moment_diagram() # uses the plot module to plot the piecewise functoin
+b.moment_sing_func() # returns the singularity funcs
+```
+
   
 Beam : Length, E, I
 * Phase 4  
