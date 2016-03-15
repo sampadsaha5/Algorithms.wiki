@@ -234,22 +234,22 @@ A different module would be created especially to deal with Beam Bending Problem
   
 Classes to be implemented :  
   
-- `_Beam_`
+- **_`Beam`_**
       1. Length   
       2. Young's Modulus  
       3. Moment of Inertia   
       4. Apply()    
   
-- `_DistributedLoad_`  
+- **_`DistributedLoad`_**  
       1. Start  
       2. End  
       3. Value  
   
-- `_Point Load_`  
+- **_`Point Load`_**  
       1. location  
       2. Value
      
-- `_Moment_`  
+- **_`Moment`_**  
       1. Location
       2. Value
 
@@ -257,13 +257,21 @@ Classes to be implemented :
 
          
 ```  
-from sympy import Beam, DistributedLoad, PointLoad
-b = Beam(length=l)
-b.apply(DistrubutedLoad(start=l/2, end=l, value=w)
-b.apply(PointLoad(location=l/3, value=p)
-b.moment() # finds the moment vs x using singularity funcs in the background
-b.shear_moment_diagram() # uses the plot module to plot the piecewise functoin
-b.moment_sing_func() # returns the singularity funcs
+from sympy import Beam, DistributedLoad, PointLoad    
+b = Beam(length = 1, E = 1.87, I = 12)  
+Load1 = DistrubutedLoad(start=l/2, end=l, value= 50)  
+Load2 = PointLoad(location=l/3, value=60)  
+Load3 = Moment(locaton = 1, value = 40, anticlockwise = True)  
+b.apply(Load1,Load2,Load3)  
+b.loadDistribution    # Outputs the loading function in the form of singularity function  
+b.shearForce          # Outputs the Shear Force  Function  
+b.bendingMoment       # Outputs the bending Moment Function  
+b.slope               # Outputs the Slope Function  
+b.deflection          # Outputs the deflection Function  
+  
+b.plotLoadDistribution   # Outputs the plot of load Distribution Curve  
+b.plotBendingMoment      # Outputs the plot of Bending Moment Curve   
+b.plotDeflection         # Outputs the plot of Deflection Curve   
 ```
 
   
