@@ -125,13 +125,13 @@ The following are the most widely used Singularity Functions
      <x - a>    ≡ Derivative of Dirac Delta Function
 ```
 
-- Dirac Delta Function
+- DiracDelta Function
 ```    
             -1
      <x - a>    ≡ Derivative of Step Function
 ```
 
-- Step Function
+- Heaviside Function (Step Function)
 ```    
                   
             0      ⎧1  for x ≥ a
@@ -194,8 +194,10 @@ dx ⎝        ⎠
 
 
 ## The Plan and Prototype  
-
-* **Phase 1 Implementation of class SingularityFunction n** 
+  
+My work can be divided on three phases.    
+  
+### Phase 1 : Implementation of SingularityFunction 
    
  
   
@@ -224,12 +226,12 @@ SingularityFunction(x, a, n):
         return (x - a)**n*Heaviside(x)
 ``` 
   
-* **Phase 2   Addition, Derivative, Integration** 
+   Addition, Derivative, Integration    
    
   
-    
-* **Phase 3  Adding the class DistributedLoad, PointLoad,Beam and plotting graph** 
-
+      
+### Phase 2 : Adding the class DistributedLoad, PointLoad,Beam and plotting graph   
+  
 A different module would be created especially to deal with Beam Bending Problems.  
   
 Classes to be implemented :  
@@ -254,7 +256,7 @@ Classes to be implemented :
       2. Value
 
 
-
+The API would look like:-
          
 ```  
 from sympy import Beam, DistributedLoad, PointLoad    
@@ -273,19 +275,54 @@ b.plotLoadDistribution   # Outputs the plot of load Distribution Curve
 b.plotBendingMoment      # Outputs the plot of Bending Moment Curve   
 b.plotDeflection         # Outputs the plot of Deflection Curve   
 ```
+    
+### Phase 4 : Documenting examples  
+  
+    
+  
 
   
-Beam : Length, E, I
-* Phase 4  
-  
-Documenting examples  
-
-
-
 # Timeline  
 
-lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipstav lorem ipsum dolar ipstalorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta lorem ipsum dolar ipsta  
+**Community Bonding Period (27 April - 25 May)**
 
+**Goal**: Community Bonding
+  
+* If possible, I would also start coding in this phase only, so that I get a head-start
+
+**Week 1 - Week 2 (25 May - 9 June)**
+
+**Goal**:   
+
+   
+
+**Week 3 - Week 4 (10 June - 26 June)**
+
+**Goal**:   
+
+  
+
+**Mid term Evaluation**
+
+  
+
+  
+
+**Week 5 - Week 7 (27 June - 17 July)**
+
+**Goal**:   
+
+  
+**Week 8 - Week 10 (18 July - 7 August)**
+
+**Goal**: 
+  
+
+**Week 11 - Week 12 (8 August - 21 August)**
+
+**Goal**:   
+
+  
 # References  
 
 [Enhanced Student Learning in Engineering Courses with CAS Technology](http://cei.ust.hk/files/public/sympo/2007/paper_r13-thomashu.pdf)  
