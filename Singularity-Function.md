@@ -60,11 +60,11 @@ Out[0] :  3⋅⎜⎨                    ⎟ + 4⋅⎜⎨                    ⎟ 
 <br/>
 
 
-* Using `singularityFunc` (Method to be implement in Singularity Function module) :-
+* Using `SingularityFunction` (Class to be implement in Singularity Function module) :-
 
 
 ```
-In[1] : 3*singularityFunc(x, a, n)  + 4*singularityFunc(x, b, n) - 5*singularityFunc(x, c, n)
+In[1] : 3*SingularityFunction(x, a, n)  + 4*SingularityFunction(x, b, n) - 5*SingularityFunction(x, c, n)
 
                   n            n            n
 Out[1] : 3⋅<x - a>  + 4⋅<x - b>  - 5⋅<x - c> 
@@ -72,7 +72,7 @@ Out[1] : 3⋅<x - a>  + 4⋅<x - b>  - 5⋅<x - c>
 <br/>
 
 
-`singularityFunc` would be more handy and simpler to use than `Piecewise`.
+`SingularityFunction` would be more handy and simpler to use than `Piecewise`.
 
 
 My proposal aims to add a module to Sympy to represent a Singularity Function and implement different mathematical operations along with a documentation citing examples of using this module for solving beam bending problems.  
@@ -110,7 +110,8 @@ f(x) = <x - a>   =  ⎨
 - For `n < 0`:  
 ```
        n
-<x - a>   is not a conventional function. It is a distribution or a limit of a sequence of functions.  
+<x - a>   is not a conventional function.  
+It is a distribution or a limit of a sequence of functions.  
 ```  
   
 These functions exhibit strong singular behavior at `x = a`.   
@@ -167,11 +168,10 @@ The following are the most widely used Singularity Functions
  
 The Singularity Functions acts as a Mathematical Switch. For `x >= a` the Switch turns ON i.e. `1`  and for `x < a` the Switch turns OFF i.e. `0` . 
   
+       
+### Integration   
   
-Singularity Functions are exposed to addition, substraction, integration and differentiation.   
-     
-   
-### Integration  
+Integration of the Singularity Functions for `n ≥ 0` follows the same rule as for the Ordinary Functions but for `n ≤ 0` it follows the rules of the Operational Calculus.
   
 ```                                          
 x                 ⎧       n + 1                                                 
@@ -183,7 +183,9 @@ x                 ⎧       n + 1
                   ⎩    n + 1               
 ```
   
-### Differentiation  
+### Differentiation   
+  
+Differentiation of Singularity Functions exists for only `n > 0` and it follows the same rule as for Ordinary Function.  
   
 ```
 d  ⎛       n⎞               n-1
@@ -205,11 +207,11 @@ My work can be divided on four phases.
   
 ### Phase 2 : Implementation of SingularityFunction  
 
-I will be creating a class called `SingularityFunction`.  
+I will be creating a class `SingularityFunction`.  
      
 `SingularityFunction` Would be taking a variable `x`, an offset `a`, a power `n` as arguments. 
     
-Adding a print function would make it print like the following.
+Adding a print function would make it print like:-
    
 ```
 In []  : SingularityFunction(x ,a, n)
