@@ -145,7 +145,6 @@ The following are the most widely used Singularity Functions
             1      ⎧x - a   for x ≥ a
      <x - a>   =   ⎨                 
                    ⎩  0     for x < a
-
 ```
 
 - Parabolic Ramp Function
@@ -225,13 +224,13 @@ We have a previously built `DiracDelta` and `Heaviside`. I will  be using both o
 SingularityFunction(x, a, n):
     if(n = -2):
         # Doublet Function, derivative of DiracDelta Function
-        return diff(DiracDelta(x))
+        return diff(DiracDelta(x - a))
     if(n = -1):
         # DiracDelta Function
-        return DiracDelta(x)
+        return DiracDelta(x - a)
     if(n >= 0):
-        return (x - a)**n*Heaviside(x)
-``` 
+        return (x - a)**n*Heaviside(x - a)
+```  
   
 Now any Singularity Functions can be generated and printed successfully.  
    Simplify, Addition, Derivative, Integration    
