@@ -248,13 +248,23 @@ I would like to create an another module `beam_bending` which would be dealing w
   
 I would be implementing these classes under the Beam Bending Module.     
   
-- **_`Beam`_** : This class would be used to create a Beam object by taking `l` length, `E` Young's Modulus, `I` Moment of Inertia  as inputs. Some of its attributes and methods are :
+- **_`Beam`_** : This class would be used to create a Beam object by taking `l` length, `E` Young's Modulus, `I` Moment of Inertia  as inputs. Some of its attributes and methods are :  
+  
       - `Length`, `Young's Modulus`, `Moment of Inertia`  : The length, Young's Modulus, Moment of Inertia of the a beam object would be stored respectively.    
     
       - `Apply()`  : This method would be applying the loads, passed as an argument, on the beam objects. It will be using `*args` to take variable number of loads as input .
   
-      - `LoadDistribution()` :     
- 
+      - `LoadDistribution()` : This method would output the load distribution function in the form of Singularity Functions.  
+  
+      - `ShearForce()` : Using `integrate` this method would output the shear force function in the form of Singularity Functions.  
+  
+      - `BendingMoment()` : Using `integrate` this method would output the bending moment function in the form of Singularity Functions.   
+   
+      - `Slope()` : Using `integrate` this method would output the slope function in the form of Singularity Functions.   
+   
+      - `Deflection()` :Using `integrate` this method would output the deflection curve function in the form of Singularity Functions.   
+   
+  
 - **_`DistributedLoad`_** : This class would be used to create a distributed load object by taking the starting and ending point along with the value of that applied load as inputs. Attributes of this class will be : 
       - `Start` :   Denoting the starting point of the applied load.
       - `End`   :   Denoting the ending point of the applied load.
