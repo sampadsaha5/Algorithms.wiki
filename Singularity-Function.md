@@ -241,10 +241,10 @@ _**TODO**_  Simplify, Addition, Derivative, Integration
    
   
       
-### Phase 3 : Implementation of Beam Module using the SingularityFunction Module.   
+### Phase 3 : Implementation of Beam Module using the Singularity Function Module.   
   
 Solving Beam Bending Problems using Singularity Functions is one of the important aspects of this project.  
-I would like to create an another module `beam_bending` which would be dealing with the beam beanding problems only. This module would be utilizing the Singularity Function module.   
+I would like to create an another module `beam_bending` which would be dealing with the beam bending problems only. This module would be utilizing the Singularity Function module.   
   
 I would be implementing these classes under the Beam Bending Module.     
   
@@ -252,17 +252,17 @@ I would be implementing these classes under the Beam Bending Module.
   
       - `Length`, `Young's Modulus`, `Moment of Inertia`  : The length, Young's Modulus, Moment of Inertia of the a beam object would be stored respectively.    
     
-      - `Apply()`  : This method would be applying the loads, passed as an argument, on the beam objects. It will be using `*args` to take variable number of loads as input .
+      - `Apply()`  : This method would be applying the loads, passed as an argument, on the beam objects. It will be using `*args` to take variable number of loads as input . This would store all the applied loads in the form of Singularity Functions by creating object attributes dynamically.  
+     
+      - `LoadDistribution()` : Using the stored load functions produced by `apply()` method, this method would combine all those load functions into a single expression and will output it as the load distribution function in the form of Singularity Functions.  
   
-      - `LoadDistribution()` : This method would output the load distribution function in the form of Singularity Functions.  
-  
-      - `ShearForce()` : Using `integrate` this method would output the shear force function in the form of Singularity Functions.  
-  
-      - `BendingMoment()` : Using `integrate` this method would output the bending moment function in the form of Singularity Functions.   
+      - `ShearForce()` : Integrating the `LoadDistribution()` , this method would output the shear force function in the form of Singularity Functions.  
    
-      - `Slope()` : Using `integrate` this method would output the slope function in the form of Singularity Functions.   
+      - `BendingMoment()` : Evaluating `-1*integrate(ShearForce())`, this method would output the bending moment function in the form of Singularity Functions.   
    
-      - `Deflection()` :Using `integrate` this method would output the deflection curve function in the form of Singularity Functions.   
+      - `Slope()` : Evaluating `1/(E*I)*integrate(BendingMoment())`, this method would output the slope function in the form of Singularity Functions.   
+   
+      - `Deflection()` : Integrating the `Slope()`, this method would output the deflection curve in the form of Singularity Functions.   
    
   
 - **_`DistributedLoad`_** : This class would be used to create a distributed load object by taking the starting and ending point along with the value of that applied load as inputs. Attributes of this class will be : 
@@ -282,28 +282,25 @@ I would be implementing these classes under the Beam Bending Module.
 The API would look like:-
          
 ```  
-from sympy import Beam, DistributedLoad, PointLoad    
+from sympy import Beam, DistributedLoad, PointLoad, Moment    
 b = Beam(length = 1, E = 1.87, I = 12)  
-Load1 = DistrubutedLoad(start=l/2, end=l, value= 50)  
+Load1 = DistrubutedLoad(start=l/2, end=l, value= -x)  
 Load2 = PointLoad(location=l/3, value=60)  
-Load3 = Moment(locaton = 1, value = 40, anticlockwise = True)  
+Load3 = Moment(locaton = 1, value = -40)  
 b.apply(Load1,Load2,Load3)  
 b.loadDistribution    # Outputs the loading function in the form of singularity function  
 b.shearForce          # Outputs the Shear Force  Function  
 b.bendingMoment       # Outputs the bending Moment Function  
 b.slope               # Outputs the Slope Function  
 b.deflection          # Outputs the deflection Function  
-  
-b.plotLoadDistribution   # Outputs the plot of load Distribution Curve  
-b.plotBendingMoment      # Outputs the plot of Bending Moment Curve   
-b.plotDeflection         # Outputs the plot of Deflection Curve   
+     
 ```
     
 ### Phase 4 : Documenting examples  
+   
+_**TODO**_    
   
-    
   
-
   
 # Timeline  
 
