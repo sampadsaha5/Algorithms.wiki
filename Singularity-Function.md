@@ -198,7 +198,7 @@ dx ⎝        ⎠
   
 My work can be divided on four phases.  
   
-### Phase 1 : Improving `DiracDelta` and `Heaviside`  
+### Phase 1 : Improving the existing Discontinuity Functions   
   
   
    TODO
@@ -235,11 +235,13 @@ SingularityFunction(x, a, n):
 ```  
   
 Now any Singularity Functions can be generated and printed successfully.  
-   Simplify, Addition, Derivative, Integration    
+   
+   
+_**TODO**_  Simplify, Addition, Derivative, Integration    
    
   
       
-### Phase 3 : Adding the class DistributedLoad, PointLoad,Beam and plotting graph   
+### Phase 3 : Implementation of Beam Module using the SingularityFunction Module.   
   
 A different module would be created especially to deal with Beam Bending Problems.  
   
@@ -293,43 +295,7 @@ b.plotDeflection         # Outputs the plot of Deflection Curve
   
 # Timeline  
 
-**Community Bonding Period (22 April - 22 May)**
-
-**Goal**: Community Bonding
-  
-* If possible, I would also start coding in this phase only, so that I get a head-start
-
-**Week 1 - Week 2 (23 May - 5 May)**
-
-**Goal**:   
-
-   
-
-**Week 3 - Week 4 (6 June - 20 June)**
-
-**Goal**:   
-
-  
-
-**Mid term Evaluation**(21 June - 28 June)
-
-  
-
-  
-
-**Week 5 - Week 7 (29 June - 19 July)**
-
-**Goal**:   
-
-  
-**Week 8 - Week 10 (20 July - 10 August)**
-
-**Goal**: 
-  
-
-**Week 11 - Week 12 (11 August - 24 August)**
-
-**Goal**:   
+_**TODO**_   
 
   
 # References  
