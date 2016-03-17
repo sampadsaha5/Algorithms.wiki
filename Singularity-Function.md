@@ -294,7 +294,7 @@ In  [] : Load2 = PointLoad((location = 0, value = -3), (location = -9, value = 4
     
 In  [] : b.apply(Load1,Load2)  
   
-In  [] : b.loadDistribution    # Outputs the loading function in the form of singularity function   
+In  [] : b.loadDistribution    # Outputs the loading function    
 Out [] : 
           -1            0             -1
 -3⋅<x - 0>   + 6⋅<x - 2>   - 9⋅<x - 4>  
