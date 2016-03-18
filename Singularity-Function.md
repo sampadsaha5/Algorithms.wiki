@@ -266,6 +266,9 @@ The Output API would be :-
   
 ```
 In  []  : f = SingularityFunction(x, 2, 0) + SingularityFunction(x, -5, -1) - SingularityFunction(x, 1, 3)
+Out []  :
+       0          -1          3
+<x - 2>  + <x + 5>   + <x - 1>
 
 In  []  : f.diff()
 Out []  : 
@@ -287,6 +290,9 @@ The Output API will be :-
 
 ```
 In  []  : f = SingularityFunction(x, 4, -2) + SingularityFunction(x, 6, -1) - SingularityFunction(x, -7, 3)
+Out []  :
+       -2          -1          3
+<x - 4>   + <x - 6>   + <x + 7>
 
 In  []  : f.integrate()
 Out []  : 
@@ -295,11 +301,41 @@ Out []  :
 ``` 
   
        
-- _**Simplify**_ :  
-   
-      
+- _**Simplify**_ : I will be creating an another instance method `simplify()`.This method would give the piecewise output of the resultant function of different intervals of `x` after we perform any mathematical operations on singularity functions. This method would raise an error if the part of the resultant function is having a negetive exponent. 
   
+A desired API would be :- 
+  
+```
+In  [] : f = SingularityFunction(x, 9, 3) + SingularityFunction(x, -2, 1)
+Out [] :
+       3          1
+<x - 9>  + <x + 2>
 
+In  [] : f.diff().simplify()
+Out [] :
+
+⎧       0              for x < -2                
+⎪                  
+⎪              2                        
+⎨     3⋅(x - 9)        for x < 9 /\ x ≥ -2                                    
+⎪                                                      
+⎪          2                 
+⎩  3⋅(x - 9)  + 1      for x ≥ 9            
+                                       
+In  [] : f.integrate().simplify()
+Out [] :
+
+⎧            0                   for x < -2                
+⎪                  
+⎪                 2                     
+⎨      0.5⋅(x + 2)               for x < 9 /\ x ≥ -2                                    
+⎪                                                      
+⎪             4              2  
+⎩ 0.25⋅(x - 9)  + 0.5⋅(x + 2)    for x ≥ 9    
+
+```  
+  
+  
 ### Phase 3 : Implementation of Beam Module using the Singularity Function Module.
   
 By the time I reach this phase of my project, I'll already have implemented a module for singularity functions in a purely mathematical way.
