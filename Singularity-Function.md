@@ -233,7 +233,8 @@ SingularityFunction(x, a, n):
 ```  
   
 Now any Singularity Functions can be generated and printed successfully.I will be implementing some functionalities on singularity functions by defining some new methods :-   
-  
+    
+    
 - _**Addition**_ and _**Substraction**_ : I will be overloading `__add__` operator to implement the addition of singularity functions. The substraction part is pretty straight-forward.We just need to do `f - g  = f + -1*g` .  This will just output the addition and substraction as :- 
 
 ```
@@ -246,8 +247,9 @@ In  [] : SingularityFunction(x, 5, -1) - SingularityFunction(x, -6, 0)
 Out [] :
        -1         0
 <x - 5>  - <x + 6>
-```   
-  
+```    
+   
+    
 - _**Differentiation**_ : Differentiation of a singularity function is quite easy and direct. I will be adding an instance method `diff()`  for this purpose. The pseudocode for implementing the differentiation functionality is as : 
   
 ```
@@ -270,9 +272,9 @@ In  []  : f.diff()
 Out []  : 
        -1          -2            2
 <x - 2>   + <x + 5>   - 3⋅<x - 1>
-```
-
+```  
   
+    
 - _**Integration**_ : I have discussed in theory that integration of singularity functions follows different approach for different values of the exponent. I will create an instance method `integrate()` and implement the discussed approach. It will be quite easy and straightforword.   
   
 ```
@@ -293,10 +295,10 @@ Out []  :
 <x - 4>   + <x - 6>   - 0.25⋅<x + 7>
 
 ``` 
-     
+  
+       
 - _**Simplify**_ :  
    
-_**TODO**_
       
   
 
