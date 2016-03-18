@@ -202,18 +202,17 @@ My work can be divided on four phases.
   
 There are two existing discontinuity functions in Sympy viz. `Heaviside` and `DiracDelta`.  
   
-- There is as issue in `DiracDelta`. 
-While doing integral of this `integrate(f(x)*DiracDelta(x-a, n), (x, -oo, oo))` it just prints it as it is whereas following the properties of DiracDelta function it should output `(-1)**n * diff(f(x),x , n).subs(x,a)`
+- There is as issue in `DiracDelta`. While doing integral of this `integrate(f(x)*DiracDelta(x-a, n), (x, -oo, oo))` it just prints it as it is whereas following the properties of DiracDelta function it should output `(-1)**n * diff(f(x),x , n).subs(x,a)`
    
 ```
 In  [4] : integrate(f(x)*DiracDelta(x-a, n), (x, -oo, oo))
 Out [4] :
 ∞                               
 ⌠                               
-⎮  f(x)⋅DiracDelta(-a + x, n) dx             #Got
+⎮  f(x)⋅DiracDelta(-a + x, n) dx                 #Got
 ⌡                               
 -∞                             
-Out [4] : (-1)**n*diff(f(x), x, n).subs(x,a)  #Expected
+Out [4] : (-1)**n*diff(f(x), x, n).subs(x,a)     #Expected
 ```  
 I have planned to start my project by rectifying this issue first.
   
