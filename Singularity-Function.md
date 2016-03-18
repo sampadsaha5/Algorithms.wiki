@@ -24,8 +24,8 @@ I am using Ubuntu 14.04 LTS as an operating system and Sublime Text as my primar
 ## Experience  
 
 I started learning programming about two years ago with the C language. Then I got introduced to Web Development and have developed some basic web applications.   
-* [Web-Plotter](https://github.com/sampadsaha5/Sudoku)
-* [Sudoku](https://github.com/sampadsaha5/Web-Plotter)<br/>
+* [Web-Plotter](https://github.com/sampadsaha5/Web-Plotter)
+* [Sudoku](https://github.com/sampadsaha5/Sudoku)<br/>
   
 For nearly one year I have started learning object oriented programming and then I got to know about python for being the most widely used high-level, general-purpose scripting language. Its dynamic type system and its pretty cool syntax allows me to express concepts in fewer lines of code.
 
@@ -209,10 +209,8 @@ My work can be divided on four phases.
 
 I will be creating a class `SingularityFunction`. It would be taking a variable `x`, an offset `a`, a power `n` as arguments. 
     
-I have planned to add a function in the existing printing module in Sympy to print the Singularity Functions.I will be overloading the `__repr__` and the `__str__` operator .
-  
-It would be printing as :- 
-   
+I have planned to add a function in the existing printing module in Sympy to print the Singularity Functions.I will be overloading the `__repr__` and the `__str__` operator. It would be printing as :-   
+       
 ```
 In []  : SingularityFunction(x ,5, 3)
 Out [] :
@@ -270,15 +268,32 @@ In  []  : f = SingularityFunction(x, 2, 0) + SingularityFunction(x, -5, -1) - Si
 
 In  []  : f.diff()
 Out []  : 
-       -1          -2          2
+       -1          -2            2
 <x - 2>   + <x + 5>   - 3⋅<x - 1>
 ```
 
-
-   
-- _**Integration**_ :      
-   
   
+- _**Integration**_ : I have discussed in theory that integration of singularity functions follows different approach for different values of the exponent. I will create an instance method `integrate()` and implement the discussed approach. It will be quite easy and straightforword.   
+  
+```
+integrate(n):
+    if (n < 0)
+        return SingularityFunction(x , a, n+1)
+    else 
+        return (1/n+1 * SingularityFunction(x , a, n+1))
+```
+The Output API will be :- 
+
+```
+In  []  : f = SingularityFunction(x, 4, -2) + SingularityFunction(x, 6, -1) - SingularityFunction(x, -7, 3)
+
+In  []  : f.integrate()
+Out []  : 
+       -1          0                4
+<x - 4>   + <x - 6>   - 0.25⋅<x + 7>
+
+``` 
+     
 - _**Simplify**_ :  
    
 _**TODO**_
