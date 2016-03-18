@@ -209,13 +209,15 @@ My work can be divided on four phases.
 
 I will be creating a class `SingularityFunction`. It would be taking a variable `x`, an offset `a`, a power `n` as arguments. 
     
-I have planned to add a function in the existing printing module in Sympy to print the Singularity Functions. It would be printing as :- 
+I have planned to add a function in the existing printing module in Sympy to print the Singularity Functions.I will be overloading the `__repr__` and the `__str__` operator .
+  
+It would be printing as :- 
    
 ```
-In []  : SingularityFunction(x ,a, n)
+In []  : SingularityFunction(x ,5, 3)
 Out [] :
-       n
-<x - a>
+       3
+<x - 2>
 ```   
   
 We have a previously built `DiracDelta` and `Heaviside`. I will  be using both of them to represent a SingularityFunction. A psuedocode is as follows:
@@ -232,15 +234,57 @@ SingularityFunction(x, a, n):
         return (x - a)**n*Heaviside(x - a)
 ```  
   
-Now any Singularity Functions can be generated and printed successfully.  
-   
+Now any Singularity Functions can be generated and printed successfully.I will be implementing some functionalities on singularity functions by defining some new methods :-   
+  
+- _**Addition**_ and _**Substraction**_ : I will be overloading `__add__` operator to implement the addition of singularity functions. The substraction part is pretty straight-forward.We just need to do `f - g  = f + -1*g` .  This will just output the addition and substraction as :- 
 
-- Simplify : Currently if we are 
+```
+In  [] : SingularityFunction(x, 5, -1) + SingularityFunction(x, -6, 0)
+Out [] :  
+       -1          0
+<x - 5>  + <x + 6>
+  
+In  [] : SingularityFunction(x, 5, -1) - SingularityFunction(x, -6, 0)
+Out [] :
+       -1         0
+<x - 5>  - <x + 6>
+```   
+  
+- _**Differentiation**_ : Differentiation of a singularity function is quite easy and direct. I will be adding an instance method `diff()`  for this purpose. The pseudocode for implementing the differentiation functionality is as : 
+  
+```
+diff(n):
+
+    if n == 0 or n == -1 :
+        return SingularityFunction(x, a, n-1)
+    if n > 0 :
+        return n*SingularityFunction(x, a, n-1)
+    else 
+        Error message 
+```
+  
+The Output API would be :- 
+  
+```
+In  []  : f = SingularityFunction(x, 2, 0) + SingularityFunction(x, -5, -1) - SingularityFunction(x, 1, 3)
+
+In  []  : f.diff()
+Out []  : 
+       -1          -2          2
+<x - 2>   + <x + 5>   - 3⋅<x - 1>
+```
+
+
    
-_**TODO**_   Addition, Derivative, Integration    
+- _**Integration**_ :      
    
   
+- _**Simplify**_ :  
+   
+_**TODO**_
       
+  
+
 ### Phase 3 : Implementation of Beam Module using the Singularity Function Module.
   
 By the time I reach this phase of my project, I'll already have implemented a module for singularity functions in a purely mathematical way.
@@ -290,7 +334,7 @@ In  [] : b = Beam(length = 4, E = 1.87, I = 12)
   
 In  [] : Load1 = DistrubutedLoad(start = 2, end = 4, value = 6) 
    
-In  [] : Load2 = PointLoad((location = 0, value = -3), (location = -9, value = 4))   
+In  [] : Load2 = PointLoad((location = 0, value = -3),(location = -9, value = 4))   
     
 In  [] : b.apply(Load1,Load2)  
   
@@ -307,7 +351,8 @@ Out [] :
 In  [] : b.bendingMoment       # Outputs the bending Moment Function   
 Out [] :   
          1             2             1  
-3⋅<x - 0>   - 3⋅<x - 2>   + 9⋅<x - 4> 
+3⋅<x - 0>   - 3⋅<x - 2>   + 9⋅<x - 4>   
+
 In  [] : b.slope               # Outputs the Slope Function    
 Out [] :  
 
