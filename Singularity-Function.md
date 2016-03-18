@@ -220,7 +220,7 @@ Out [] :
   
 We have a previously built `DiracDelta` and `Heaviside`. I will  be using both of them to represent a SingularityFunction. A psuedocode is as follows:
 
-```
+```py
 SingularityFunction(x, a, n):
     if(n = -2):
         # Doublet Function, derivative of DiracDelta Function
@@ -250,9 +250,9 @@ Out [] :
 ```    
    
     
-- _**Differentiation**_ : Differentiation of a singularity function is quite easy and direct. I will be adding an instance method `diff()`  for this purpose. The pseudocode for implementing the differentiation functionality is as : 
+- _**Differentiation**_ : Differentiation of a singularity function is quite easy and direct. I will be adding an instance method `diff()`  for this purpose. A pseudocode for implementing the differentiation functionality is as : 
   
-```
+```py
 diff(n):
 
     if n == 0 or n == -1 :
@@ -275,9 +275,9 @@ Out []  :
 ```  
   
     
-- _**Integration**_ : I have discussed in theory that integration of singularity functions follows different approach for different values of the exponent. I will create an instance method `integrate()` and implement the discussed approach. It will be quite easy and straightforword.   
+- _**Integration**_ : I have discussed in theory that integration of singularity functions follows different approach for different values of the exponent. I will create an instance method `integrate()` and implement the discussed approach. It will be quite easy and straightforword. A pseudocode is as follows :-   
   
-```
+```py
 integrate(n):
     if (n < 0)
         return SingularityFunction(x , a, n+1)
