@@ -399,7 +399,7 @@ In  [] : b = Beam(length = 4, E = 1.87, I = 12)
   
 In  [] : Load1 = DistrubutedLoad(start = 2, end = 4, value = 6) 
    
-In  [] : Load2 = PointLoad((location = 0, value = -3),(location = -9, value = 4))   
+In  [] : Load2 = PointLoad((location = 0, value = -3),(location = -9, value = 4))
     
 In  [] : b.apply(Load1,Load2)  
   
