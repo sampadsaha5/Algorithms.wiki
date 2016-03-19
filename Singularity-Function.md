@@ -185,12 +185,14 @@ x                 ⎧       n + 1
   
 ### Differentiation   
   
-Differentiation of Singularity Functions exists for only `n > 0` and it follows the same rule as for Ordinary Function.  
-  
+Differentiation of Singularity Functions for `n > 0` follows the same rule as for Ordinary Function. For `n = 0, -1` the power as a coefficient is not multiplied else rest are same.
+    
 ```
-d  ⎛       n⎞               n-1
-── ⎜<x - a> ⎟  = n ⋅ <x - a>              For n > 0
-dx ⎝        ⎠
+                 ⎧             n-1
+d  ⎛       n⎞    ⎪  n ⋅ <x - a>              For n > 0        
+── ⎜<x - a> ⎟  = ⎨  
+dx ⎝        ⎠    ⎪           n-1
+                 ⎩    <x - a>                For n = 0, -1
 ```
 
 
@@ -216,7 +218,7 @@ Out [4] : (-1)**n*diff(f(x), x, n).subs(x,a)     #Expected
 ```  
 I have planned to start my project by rectifying this issue first.
   
-   _**TODO**_ Improve Simplify : or implement its own simplify 
+_**TODO**_ 
    
     
   
@@ -316,7 +318,7 @@ Out []  :
 ``` 
   
        
-- _**Simplify**_ : I will be creating an another instance method `simplify()`.This method would give the piecewise output of the resultant function of different intervals of `x` after we perform any mathematical operations on singularity functions. This method would raise an error if the part of the resultant function is having a negetive exponent. 
+- _**Continous Piecewise**_ : I will be creating an another instance method `to_piecewise()`.This method would convert a singularity function into its piecewise form. We can use it to get the piecewise output of a function after we perform any mathematical operations on that singularity function. This method would raise an error if the part of that function is having a negetive exponent. 
   
 A desired API would be :- 
   
@@ -326,27 +328,27 @@ Out [] :
        3          1
 <x - 9>  + <x + 2>
 
-In  [] : f.diff().simplify()
+In  [] : f.diff().to_piecewise()
 Out [] :
 
-⎧       0              for x < -2                
+⎧       0              for x < -2    
 ⎪                  
 ⎪              2                        
-⎨     3⋅(x - 9)        for x < 9 /\ x ≥ -2                                    
-⎪                                                      
+⎨     3⋅(x - 9)        for x < 9 ∧ x ≥ -2 
+⎪
 ⎪          2                 
-⎩  3⋅(x - 9)  + 1      for x ≥ 9            
+⎩  3⋅(x - 9)  + 1      for x ≥ 9     
                                        
-In  [] : f.integrate().simplify()
+In  [] : f.integrate().to_piecewise()
 Out [] :
 
-⎧            0                   for x < -2                
+⎧            0                   for x < -2   
 ⎪                  
 ⎪                 2                     
-⎨      0.5⋅(x + 2)               for x < 9 /\ x ≥ -2                                    
+⎨      0.5⋅(x + 2)               for x < 9 ∧ x ≥ -2      
 ⎪                                                      
 ⎪             4              2  
-⎩ 0.25⋅(x - 9)  + 0.5⋅(x + 2)    for x ≥ 9    
+⎩ 0.25⋅(x - 9)  + 0.5⋅(x + 2)    for x ≥ 9  
 
 ```  
   
@@ -354,13 +356,10 @@ Out [] :
 ### Phase 3 : Implementation of Beam Module using the Singularity Function Module.
   
 By the time I reach this phase of my project, I'll already have implemented a module for singularity functions in a purely mathematical way.
-
-_**Compare with Vats**_ 
+  
   
 Solving Beam Bending Problems using Singularity Functions is one of the important aspects of this project.  
-I would like to create an another module `beam_bending` which would be dealing with the beam bending problems only. This module would internally import and utilize the Singularity Function module.   
-  
-I would be implementing these classes under the Beam Bending Module.     
+I would like to create an another module `beam_bending` which would be dealing with the beam bending problems only. This module would internally import and utilize the Singularity Function module. I would be implementing the following classes under the Beam Bending Module.     
   
 - **_`Beam`_** : This class would be used to create a Beam object by taking `l` length, `E` Young's Modulus, `I` Moment of Inertia  as inputs. Some of its attributes and methods are :  
   
@@ -370,6 +369,8 @@ I would be implementing these classes under the Beam Bending Module.
      
       - `LoadDistribution()` : Using the stored load functions produced by `apply()` method, this method would combine all those load functions into a single expression and will output it as the load distribution function in the form of Singularity Functions.  
   
+      - `BoundaryConditions()` :
+
       - `ShearForce()` : Integrating the `LoadDistribution()` , this method would output the shear force function in the form of Singularity Functions.  
    
       - `BendingMoment()` : Evaluating `-1*integrate(ShearForce())`, this method would output the bending moment function in the form of Singularity Functions.   
@@ -384,12 +385,10 @@ I would be implementing these classes under the Beam Bending Module.
       - `End`   :   Denoting the ending point of the applied load.
       - `Value` :   Denoting the value of the applied load.
   
-- **_`Point Load`_** :  This class would be used to create a point load object by taking the exact location and  the value of that applied load as inputs. Attributes of this class will be :
+- **_`Point Load`_** :  This class would be used to create a point load object by taking the exact location and  the value of that applied load as inputs. Using it a moment can also be represented in the load function. Use `Doublet` as a point load at the loaction of the applied moment. Attributes of this class will be :
       - `location` : Denoting the exact point on the beam object of the applied load.  
       - `Value`    : Denoting the value of the applied load. 
-     
-  
-_**TODO**_  Apply Boundary Conditions
+    
 
 The API would look like:-
          
@@ -421,10 +420,13 @@ Out [] :
 
 In  [] : b.slope               # Outputs the Slope Function    
 Out [] :  
+           2          3              2
+1.5⋅<x - 0>  - <x - 2>  + 4.5⋅<x - 4>  - 7
 
 In  [] : b.deflection          # Outputs the deflection Function   
 Out [] :   
-     
+           3               4              3   
+0.5⋅<x - 0>  - 0.25⋅<x - 2>  + 1.5⋅<x - 4>  - 7⋅x   
 ```
     
 ### Phase 4 : Documenting examples  
