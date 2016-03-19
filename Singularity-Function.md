@@ -198,13 +198,13 @@ dx ⎝        ⎠    ⎪           n-1
 
 ## The Plan and Prototype  
   
-My work can be divided on four phases.  
+I have planned to divide my work into four phases :-   
   
 ### Phase 1 : Improving the existing Discontinuity Functions  
   
-There are two existing discontinuity functions in Sympy viz. `Heaviside` and `DiracDelta`.  
+There are two existing discontinuity functions in Sympy viz. `Heaviside` and `DiracDelta`. I would try to improve them .  
   
-- There is as issue in `DiracDelta`. While doing integral of this `integrate(f(x)*DiracDelta(x-a, n), (x, -oo, oo))` it just prints the same whereas following the properties of DiracDelta function it should output `(-1)**n * diff(f(x),x , n).subs(x,a)`.
+- _**Issue**_ :- There is as issue in `DiracDelta`. While doing integral of this `integrate(f(x)*DiracDelta(x-a, n), (x, -oo, oo))` it just prints the same whereas following the properties of DiracDelta function it should output `(-1)**n * diff(f(x),x , n).subs(x,a)`.
    
 ```
 In  [4] : integrate(f(x)*DiracDelta(x-a, n), (x, -oo, oo))
@@ -218,13 +218,30 @@ Out [4] : (-1)**n*diff(f(x), x, n).subs(x,a)     #Expected
 ```  
 I have planned to start my project by rectifying this issue first.
   
+- _**Piecewise representation**_ : I would implement a method for both these existing classes to represent them in a piecewise order. I expect it to output as :- 
+
+```
+In  [] : f = DiracDelta(x - 5)
+
+In  [] : f.rewrite_as_piecewise()
+Out [] :
+
+⎧    0            for x < 5    
+⎪                                      
+⎨ undefined       for x = 5 
+⎪                         
+⎩    0            for x > 5 
+```  
+  
+- _**Rename simplify**_ :- There have been issues like [#7716](https://github.com/sympy/sympy/issues/7716) and [#8798](https://github.com/sympy/sympy/issues/8798), which are being raised because of the simplify method in instance of `DiracDelta`. It needed to be renamed since it doesn't match the API of the usual simplify function existing in Sympy. 
+ 
 _**TODO**_ 
    
     
   
 ### Phase 2 : Implementation of SingularityFunction  
 
-I will be creating a class `SingularityFunction`. It would be taking a variable `x`, an offset `a`, a power `n` as arguments. 
+I would create a class `SingularityFunction` which would inherit both `DiracDelta` and `Heaviside`. It would take a variable `x`, an offset `a`, a power `n` as arguments. 
     
 I have planned to add a function in the existing printing module in Sympy to print the Singularity Functions.I will be overloading the `__repr__` and the `__str__` operator. It would be printing as :-   
        
@@ -363,13 +380,14 @@ I would like to create an another module `beam_bending` which would be dealing w
   
 - **_`Beam`_** : This class would be used to create a Beam object by taking `l` length, `E` Young's Modulus, `I` Moment of Inertia  as inputs. Some of its attributes and methods are :  
   
-      - `Length`, `Young's Modulus`, `Moment of Inertia`  : The length, Young's Modulus, Moment of Inertia of the a beam object would be stored respectively.    
+      - `Length`, `Young's Modulus`, `Moment of Inertia`  : The length, Young's Modulus, Moment of Inertia of the a beam object would be stored respectively. By default, these attribute will hold values `l`, `E`, `I` respectively.   
     
       - `Apply()`  : This method would be applying the loads, passed as an argument, on the beam objects. It will be using `*args` to take variable number of loads as input . This would store all the applied loads in the form of Singularity Functions by creating object attributes dynamically.  
+
+      - `BoundaryConditions()` : _**TODO**_
+  
      
       - `LoadDistribution()` : Using the stored load functions produced by `apply()` method, this method would combine all those load functions into a single expression and will output it as the load distribution function in the form of Singularity Functions.  
-  
-      - `BoundaryConditions()` :
 
       - `ShearForce()` : Integrating the `LoadDistribution()` , this method would output the shear force function in the form of Singularity Functions.  
    
@@ -395,13 +413,15 @@ The API would look like:-
 ```  
 In  [] : from sympy import Beam, DistributedLoad, PointLoad  
     
-In  [] : b = Beam(length = 4, E = 1.87, I = 12)  
+In  [] : b = Beam(length = 4, E, I)  
   
 In  [] : Load1 = DistrubutedLoad(start = 2, end = 4, value = 6) 
    
 In  [] : Load2 = PointLoad((location = 0, value = -3),(location = -9, value = 4))
     
 In  [] : b.apply(Load1,Load2)  
+
+In  [] : b.BoundaryCondition({v(4) : 0})
   
 In  [] : b.loadDistribution    # Outputs the loading function    
 Out [] : 
@@ -418,15 +438,17 @@ Out [] :
          1             2             1  
 3⋅<x - 0>   - 3⋅<x - 2>   + 9⋅<x - 4>   
 
-In  [] : b.slope               # Outputs the Slope Function    
+In  [] : b.slope               # Outputs the Slope Function  
 Out [] :  
-           2          3              2
-1.5⋅<x - 0>  - <x - 2>  + 4.5⋅<x - 4>  - 7
+ 1              2          3              2
+─── (1.5⋅<x - 0>  - <x - 2>  + 4.5⋅<x - 4>  - 7)
+E⋅I
 
-In  [] : b.deflection          # Outputs the deflection Function   
+In  [] : b.deflection          # Outputs the deflection Function 
 Out [] :   
-           3               4              3   
-0.5⋅<x - 0>  - 0.25⋅<x - 2>  + 1.5⋅<x - 4>  - 7⋅x   
+ 1              3               4              3   
+─── (0.5⋅<x - 0>  - 0.25⋅<x - 2>  + 1.5⋅<x - 4>  - 7⋅x)
+E⋅I   
 ```
     
 ### Phase 4 : Documenting examples  
