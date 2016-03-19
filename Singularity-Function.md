@@ -48,14 +48,15 @@ For example :
 
 * Using _**`Piecewise`**_ :-
 
-```
-In[0] : 3*Piecewise(((x-a)**n,x>=a),(0,x<a)) + 4*Piecewise(((x-k)**n,x>=b),(0,x<b)) - 5*Piecewise(((x-m)**n,x>=c),(0,x<c))  
+```py
+In [0] : 3*Piecewise(((x-a)**n,x>=a),(0,x<a)) + 4*Piecewise(((x-k)**n,x>=b),(0,x<b)) - 5*Piecewise(((x-m)**n,x>=c),(0,x<c))  
+Out[0] :
 
-            ⎛⎧       n            ⎞     ⎛⎧       n            ⎞     ⎛⎧       n            ⎞
-            ⎜⎪(x - a)    for x ≥ a⎟     ⎜⎪(x - b)    for x ≥ b⎟     ⎜⎪(x - c)    for x ≥ c⎟
-Out[0] :  3⋅⎜⎨                    ⎟ + 4⋅⎜⎨                    ⎟ - 5⋅⎜⎨                    ⎟
-            ⎜⎪    0      for x < a⎟     ⎜⎪    0      for x < b⎟     ⎜⎪    0      for x < c⎟
-            ⎝⎩                    ⎠     ⎝⎩                    ⎠     ⎝⎩                    ⎠
+  ⎛⎧       n            ⎞     ⎛⎧       n            ⎞     ⎛⎧       n            ⎞
+  ⎜⎪(x - a)    for x ≥ a⎟     ⎜⎪(x - b)    for x ≥ b⎟     ⎜⎪(x - c)    for x ≥ c⎟
+3⋅⎜⎨                    ⎟ + 4⋅⎜⎨                    ⎟ - 5⋅⎜⎨                    ⎟
+  ⎜⎪    0      for x < a⎟     ⎜⎪    0      for x < b⎟     ⎜⎪    0      for x < c⎟
+  ⎝⎩                    ⎠     ⎝⎩                    ⎠     ⎝⎩                    ⎠
 ```
 <br/>
 
@@ -63,11 +64,11 @@ Out[0] :  3⋅⎜⎨                    ⎟ + 4⋅⎜⎨                    ⎟ 
 * Using _**`SingularityFunction`**_ (Class to be implement in Singularity Function module) :-
 
 
-```
-In[1] : 3*SingularityFunction(x, a, n)  + 4*SingularityFunction(x, b, n) - 5*SingularityFunction(x, c, n)
-
-                  n            n            n
-Out[1] : 3⋅<x - a>  + 4⋅<x - b>  - 5⋅<x - c> 
+```py
+In [1] : 3*SingularityFunction(x, a, n)  + 4*SingularityFunction(x, b, n) - 5*SingularityFunction(x, c, n)
+Out[1] : 
+          n            n            n
+3⋅<x - a>  + 4⋅<x - b>  - 5⋅<x - c> 
 ```
 <br/>
 
@@ -206,7 +207,7 @@ There are two existing discontinuity functions in Sympy viz. `Heaviside` and `Di
   
 - _**Issue**_ :- There is as issue in `DiracDelta`. While doing integral of this `integrate(f(x)*DiracDelta(x-a, n), (x, -oo, oo))` it just prints the same whereas following the properties of DiracDelta function it should output `(-1)**n * diff(f(x),x , n).subs(x,a)`.
    
-```
+```py
 In  [4] : integrate(f(x)*DiracDelta(x-a, n), (x, -oo, oo))
 Out [4] :
 ∞                               
@@ -220,7 +221,7 @@ I have planned to start my project by rectifying this issue first.
   
 - _**Piecewise representation**_ : I would implement a method for both these existing classes to represent them in a piecewise order. I expect it to output as :- 
 
-```
+```py
 In  [] : f = DiracDelta(x - 5)
 
 In  [] : f.rewrite_as_piecewise()
@@ -245,8 +246,8 @@ I would create a class `SingularityFunction` which would inherit both `DiracDelt
     
 I have planned to add a function in the existing printing module in Sympy to print the Singularity Functions.I will be overloading the `__repr__` and the `__str__` operator. It would be printing as :-   
        
-```
-In []  : SingularityFunction(x ,5, 3)
+```py
+In  []  : SingularityFunction(x ,5, 3)
 Out [] :
        3
 <x - 2>
@@ -271,7 +272,7 @@ Now any Singularity Functions can be generated and printed successfully.I will b
     
 - _**Addition**_ and _**Substraction**_ : I will be overloading `__add__` operator to implement the addition of singularity functions. The substraction part is pretty straight-forward.We just need to do `f - g  = f + -1*g` .  This will just output the addition and substraction as :- 
 
-```
+```py
 In  [] : SingularityFunction(x, 5, -1) + SingularityFunction(x, -6, 0)
 Out [] :  
        -1          0
@@ -298,7 +299,7 @@ Out [] :
   
 The Output API would be :- 
   
-```
+```py
 In  []  : f = SingularityFunction(x, 2, 0) + SingularityFunction(x, -5, -1) - SingularityFunction(x, 1, 3)
 Out []  :
        0          -1          3
@@ -322,7 +323,7 @@ def integrate(n):
 ```
 The Output API will be :- 
 
-```
+```py
 In  []  : f = SingularityFunction(x, 4, -2) + SingularityFunction(x, 6, -1) - SingularityFunction(x, -7, 3)
 Out []  :
        -2          -1          3
@@ -339,7 +340,7 @@ Out []  :
   
 A desired API would be :- 
   
-```
+```py
 In  [] : f = SingularityFunction(x, 9, 3) + SingularityFunction(x, -2, 1)
 Out [] :
        3          1
@@ -410,7 +411,7 @@ I would like to create an another module `beam_bending` which would be dealing w
 
 The API would look like:-
          
-```  
+```py  
 In  [] : from sympy import Beam, DistributedLoad, PointLoad  
     
 In  [] : b = Beam(length = 4, E, I)  
