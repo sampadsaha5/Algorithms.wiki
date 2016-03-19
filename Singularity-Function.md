@@ -46,7 +46,7 @@ We can use `Piecewise` for denoting a Singularity Function but it would be very 
 
 For example : 
 
-* Using `Piecewise`:-
+* Using _**`Piecewise`**_ :-
 
 ```
 In[0] : 3*Piecewise(((x-a)**n,x>=a),(0,x<a)) + 4*Piecewise(((x-k)**n,x>=b),(0,x<b)) - 5*Piecewise(((x-m)**n,x>=c),(0,x<c))  
@@ -60,7 +60,7 @@ Out[0] :  3⋅⎜⎨                    ⎟ + 4⋅⎜⎨                    ⎟ 
 <br/>
 
 
-* Using `SingularityFunction` (Class to be implement in Singularity Function module) :-
+* Using _**`SingularityFunction`**_ (Class to be implement in Singularity Function module) :-
 
 
 ```
