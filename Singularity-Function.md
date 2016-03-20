@@ -468,13 +468,14 @@ Here, I would focus on preparing a documentation of examples and tutorials for b
 * Collage reopens 18 July 
 * Vacation days.
 
-**Commmunity Bonding Period (22 April - 22 May)**  
+**Commmunity Bonding Period - Week 1 (22 April - 29 May)**  
   
 **Goal**: Community Bonding  
 
 * I will have end term examination till last week of April, thereafter I will be productive and can start right away. My principle focus will be to discuss more about the project with mentors and also to figure out how to make more improvement in the `DiracDelta` and `Heaviside`. 
 * This will be a great time to get to know everybody and the fellow students. 
 * I would also start coding in this phase only, so that I get a head-start as well as I can compensate the work to be done during my vacation days.
+* I will fix the issue related with `integrate(f(x)*DiracDelta(x-a, n), (x, -oo, oo))` and rename the `simplify()` method under `DiracDelta` class by this time.
 
 
   
