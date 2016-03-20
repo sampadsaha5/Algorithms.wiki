@@ -199,7 +199,8 @@ dx ⎝        ⎠    ⎪           n-1
 
 ## The Plan and Prototype  
   
-I have planned to divide my work into four phases :-   
+I have planned to divide my work into four phases. I have planned to undergo Test Driven Development where I will be implementing code by writing your tests first, seeing them fail, then writing the code to make the tests pass. This way there will be a perfect match for the ideals and principles of the Agile Development process. After completion of each phase we will have code that can be merged with the codebase, after the tests pass, and used right away.  :-   
+
   
 ### Phase 1 : Improving the existing Discontinuity Functions  
   
@@ -460,9 +461,25 @@ Here, I would focus on preparing a documentation of examples and tutorials for b
   
   
    
-# Timeline  
+# Timeline (Tentative) 
 
-_**TODO**_   
+* Summer Break 30 April
+* End Semester Exam 21 April - 29 April
+* Collage reopens 18 July 
+* Vacation days.
+
+**Commmunity Bonding Period (22 April - 22 May)**  
+  
+**Goal**: Community Bonding  
+
+* I will have end term examination till last week of April, thereafter I will be productive and can start right away. My principle focus will be to discuss more about the project with mentors and also to figure out how to make more improvement in the `DiracDelta` and `Heaviside`. 
+* This will be a great time to get to know everybody and the fellow students. 
+* I would also start coding in this phase only, so that I get a head-start as well as I can compensate the work to be done during my vacation days.
+
+
+  
+
+   
 
   
 # References  
