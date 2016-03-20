@@ -474,14 +474,31 @@ Here, I would focus on preparing a documentation of examples and tutorials for b
 
 * I will have end term examination till last week of April, thereafter I will be productive and can start right away. My principle focus will be to discuss more about the project with mentors and also to figure out how to make more improvement in the `DiracDelta` and `Heaviside`. 
 * This will be a great time to get to know everybody and the fellow students. 
-* I would also start coding in this phase only, so that I get a head-start as well as I can compensate the work to be done during my vacation days.
-* I will fix the issue related with `integrate(f(x)*DiracDelta(x-a, n), (x, -oo, oo))` and rename the `simplify()` method under `DiracDelta` class by this time.
-
+* I would also start coding in this period, so that I get a head-start and also to compensate the work to be done during my vacation days.
+* I will fix the issue related with `integrate(f(x)*DiracDelta(x-a, n), (x, -oo, oo))` and rename the `simplify()` method under `DiracDelta` class by this time.  
+  
+  
+**Week 2 (30 May - 5 June)**  
+  
+**Goal**: Implement `rewrite_as_piecewise`   
+  
+* This week will be dedicated to implement the `rewrite_as_piecewise` functionality in `DiracDelta` to represent it into a Piecewise form as mentioned in the plan.
+* I would also check if any other improvements are required else I can proceed towards the second phase of my project.
+* I will be writing the tests along with the development. I will also prefer to document the new added functionalities.   
+  
+  
+**Week 3 (6 June - 12 June)**   
+    
+**Goal**: Representation of Singularity Function  
+    
+* By the starting of this week we will be having a fully functional `HeaviSide` and `DiracDelta` class with almost all of its properties implemented.
+* I will use them to represent a singularity function by implementing the class `SingularityFunction`. I would follow the algorithm mentioned earlier to generate a singularity function. I will add print functions to represent it.
+* I will write tests as well the documentation of the newly implemented functionalites.  
 
   
-
-   
-
+**Week 4 (13 June - 20 June)**  
+    
+* 
   
 # References  
 
