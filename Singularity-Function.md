@@ -505,10 +505,34 @@ Here, I would focus on preparing a documentation of examples and tutorials for b
 * If time permits then I would start with the Differentiation part.  
   
   
-**Mid-Term Evaluation (21 June - 28 June)**  
+**Week 5 - Week 6 (21 June - 5 July)**  
     
-**Goal**: 
+**Goal**: Implementing Differentiation, Integration and Continous Piecewise  
   
+* This week involves working with Differentiation at first along with writing its tests.  
+* Further I will move on for Integrating the singularity functions which would probably be easy to implement.  
+* On the later days of these two weeks I would like to implement the Continous Piecewise functionality along with fixing bugs, if any,  in the whole singularity functions module.  
+* I would like to add documents for each and every functionalities.  
+* By the end of this time, I will have a fully functional Singularity Function Module which can be further used.  
+  
+  
+**Week 7 - Week 8 (6 July - 19 July)**  
+    
+**Goal**: Start with Implementing Beam Bending Module.   
+  
+*  This week I would devote to start with implementing Beam Bending Module. I will import the singularity function module  
+  
+  
+**Week 9 - Week 11 (20 July - 9 Aug)**  
+    
+**Goal**:  
+  
+  
+**Week 12 - Week 13 (10 Aug - 24 Aug)**  
+    
+**Goal**: Buffer Period
+  
+
 # References  
 
 - [Enhanced Student Learning in Engineering Courses with CAS Technology](http://cei.ust.hk/files/public/sympo/2007/paper_r13-thomashu.pdf)  
