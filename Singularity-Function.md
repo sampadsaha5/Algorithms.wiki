@@ -498,10 +498,19 @@ Here, I would focus on preparing a documentation of examples and tutorials for b
   
 **Week 4 (13 June - 20 June)**  
     
-* 
+**Goal**: Implement Addition and Substraction   
+
+* By this time, I can define any singularity functions and print them. 
+* I would start implementing additon, aubstraction of singularity functions along with writing tests for these functions.
+* If time permits then I would start with the Differentiation part.  
+  
+  
+**Mid-Term Evaluation (21 June - 28 June)**  
+    
+**Goal**: 
   
 # References  
 
-[Enhanced Student Learning in Engineering Courses with CAS Technology](http://cei.ust.hk/files/public/sympo/2007/paper_r13-thomashu.pdf)  
-[Beam Deflections by Discontinuity Functions](http://www.colorado.edu/engineering/CAS/courses.d/Structures.d/IAST.Lect12.d/IAST.Lect12.pdf)  
-[Singularity Functions](http://www.ce.berkeley.edu/~coby/CE130/sing.pdf)  
+- [Enhanced Student Learning in Engineering Courses with CAS Technology](http://cei.ust.hk/files/public/sympo/2007/paper_r13-thomashu.pdf)  
+- [Beam Deflections by Discontinuity Functions](http://www.colorado.edu/engineering/CAS/courses.d/Structures.d/IAST.Lect12.d/IAST.Lect12.pdf)  
+- [Singularity Functions](http://www.ce.berkeley.edu/~coby/CE130/sing.pdf)  
