@@ -514,7 +514,8 @@ Here, I would focus on preparing a documentation of examples and tutorials for b
 * On the later days of these two weeks I would like to implement the Continous Piecewise functionality along with fixing bugs, if any,  in the whole singularity functions module.  
 * I would like to add documents for each and every functionalities.  
 * By the end of this time, I will have a fully functional Singularity Function Module which can be further used.  
-  
+   
+**Till Mid Term evaluation I will have implemented upto Integration of Singularity Functions. This is my minimum target. If possible then I will move on to implementing  Continous Piecewise functionality before or during mid term.**
   
 **Week 7 - Week 8 (6 July - 19 July)**  
     
