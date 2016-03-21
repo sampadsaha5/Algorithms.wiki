@@ -520,19 +520,34 @@ Here, I would focus on preparing a documentation of examples and tutorials for b
     
 **Goal**: Start with Implementing Beam Bending Module.   
   
-*  This week I would devote to start with implementing Beam Bending Module. I will import the singularity function module  
+* This week I would start with implementing Beam Bending Module. I will import the singularity function module. 
+* Following that, I would start with creating the initial phase of `Beam` class, `DistributedLoad` and `PointLoad` classes too. I will then implement the `apply` method under `Beam` class. `apply` will then store the loads in some dynamically created attributes under the beam object. 
+* I will be writing tests along with all the functionalities.
+* By this week, the beam bending module can define a beam, a distributed load, a point load and also can apply any load to the beam.
   
   
 **Week 9 - Week 11 (20 July - 9 Aug)**  
     
-**Goal**:  
+**Goal**: Complete the Implementation part of Beam Bending Module.
+  
+* I would continue the work of the previous weeks. I will focus on creating a singularity function expression from the stored information of the loads. `LoadDistribution` would output that singularity function expression.
+* Once I am done with `LoadDistribution`, I will work on implementing `ShearForce` and `BendingMoment`.
+* The rest of the time I will devote to implement `BoundaryConditions`, `Slope`, `Deflection`.
+* I will write tests for these implemented functionality. I will fix the bugs and issues.
+* By the end of this time, I will have successfully implemented a Singularity Funtion module and a Beam Bending Module.
   
   
 **Week 12 - Week 13 (10 Aug - 24 Aug)**  
     
-**Goal**: Buffer Period
+**Goal**: Buffer Period and Wrap Up  
+This week would be a compensation for everything that might delay the completion. This will mostly involve :   
   
+- Complete Phase IV : Preparing a documentation of examples and tutorials for both the implemented modules. As I have mentioned earlier, a user would use a software more if its documentation is having plenty of examples and tutorials depicting the uses of each and every functionality.  
+- Finish pending tasks as this week is the buffer. 
+- I will be cleaning up the code and refactoring and fix bugs. 
 
+  
+   
 # References  
 
 - [Enhanced Student Learning in Engineering Courses with CAS Technology](http://cei.ust.hk/files/public/sympo/2007/paper_r13-thomashu.pdf)  
