@@ -384,8 +384,8 @@ I would like to create an another module `beam_bending` which would be dealing w
     
       - `Apply()`  : This method would be applying the loads, passed as an argument, on the beam objects. It will be using `*args` to take variable number of loads as input . This would store all the applied loads in the form of Singularity Functions by creating a beam object attribute dynamically. The attribute would contain each and every load applied on the beam. If at any location the load is represented as a Moment, it will be stored as a doublet function.    
 
-      - `BoundaryConditions()` : This method would take up the initial conditions or the boundary conditions for adding constants of integration while integrating any function and to solve for them. It would take inputs in the form of python dictionary as arguments mentioning the slope or deflection of a beam at a particular location.  
-The input format would be like : **_`BoundaryConditions({v(0) : 0, v.diff(0) : 1})`_**.  by default:-  
+      - `BoundaryConditions()` : This method would take up the initial conditions or the boundary conditions for adding constants of integration while integrating any function and to solve for them. It would take inputs in the form of python dictionary as arguments mentioning the slope or deflection of a beam at a particular location. By default this attribute would have the values _`{v(0) !=  0 , v.diff(0) = 0 }`_  something equivalent to this.
+The input format would be like : _`BoundaryConditions({v(0) : 0, v.diff(0) : 1})`_.     
     
       - `LoadDistribution()` : Using the stored load functions produced by `apply()` method, this method would combine and simplify all those load functions into a single expression and will output it as the load distribution function in the form of Singularity Functions. 
 
