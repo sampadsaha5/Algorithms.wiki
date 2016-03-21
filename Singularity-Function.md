@@ -555,7 +555,13 @@ This week would be a compensation for everything that might delay the completion
 - I will be cleaning up the code and refactoring and fix bugs. 
 
   
-My collage reopens on July 18 but for the first month I would still be able to devote around 40 hours, since there would be no tests/exams. I can continue with same promptness.  
+### Post GSoC :   
+     
+- I will be fixing bugs and reviewing pull requests in Sympy and would look after the work done by me.   
+    
+- I am very enthusiastic to learn and work for a open source community.   
+  
+ 
    
 # References  
 
