@@ -461,13 +461,17 @@ Here, I would focus on preparing a documentation of examples and tutorials for b
   
   
    
-# Timeline (Tentative) 
-
-* Summer Break 30 April
-* End Semester Exam 21 April - 29 April
-* Collage reopens 18 July 
-* Vacation days.
-
+# Timeline (Tentative)   
+  
+**Any Plans/Commitment (During GSoC)**:- 
+  
+- I am having End Semester Examination from 21 April to 29 April. But this would not be an issue for having Community Bonding. My summer vacations start by 30 April. I would be able to devote 40 - 50 hours a week during the project, since I have no other big commitments other than GSoC.   
+  
+- I might not be able to code for the full time form 25 May  - 29 May (max 4 days) as I have to go for a family vacation. I will be compensating the work during the commmunity bonding period as well as in the other weeks, since I will be free for the whole summer break. I can give a strong assurance that this vacation will not affect the progress of my project. As this project will form the core of all my working and learning throughout the Summer.  
+  
+- My collage reopens on July 18 but for the first month I would still be able to devote around 40 hours, since there would be no tests/exams. I can continue with same promptness.  
+  
+  
 **Commmunity Bonding Period - Week 1 (22 April - 29 May)**  
   
 **Goal**: Community Bonding  
@@ -514,8 +518,10 @@ Here, I would focus on preparing a documentation of examples and tutorials for b
 * On the later days of these two weeks I would like to implement the Continous Piecewise functionality along with fixing bugs, if any,  in the whole singularity functions module.  
 * I would like to add documents for each and every functionalities.  
 * By the end of this time, I will have a fully functional Singularity Function Module which can be further used.  
-   
-**Till Mid Term evaluation I will have implemented upto Integration of Singularity Functions. This is my minimum target. If possible then I will move on to implementing  Continous Piecewise functionality before or during mid term.**
+  
+     
+_**Till Mid Term evaluation I will have implemented upto Integration of Singularity Functions. This is my minimum target. If possible then I will move on to implementing  Continous Piecewise functionality before or during mid term.**_  
+  
   
 **Week 7 - Week 8 (6 July - 19 July)**  
     
@@ -540,7 +546,8 @@ Here, I would focus on preparing a documentation of examples and tutorials for b
   
 **Week 12 - Week 13 (10 Aug - 24 Aug)**  
     
-**Goal**: Buffer Period and Wrap Up  
+**Goal**: Buffer Period and Wrap Up   
+   
 This week would be a compensation for everything that might delay the completion. This will mostly involve :   
   
 - Complete Phase IV : Preparing a documentation of examples and tutorials for both the implemented modules. As I have mentioned earlier, a user would use a software more if its documentation is having plenty of examples and tutorials depicting the uses of each and every functionality.  
@@ -548,6 +555,7 @@ This week would be a compensation for everything that might delay the completion
 - I will be cleaning up the code and refactoring and fix bugs. 
 
   
+My collage reopens on July 18 but for the first month I would still be able to devote around 40 hours, since there would be no tests/exams. I can continue with same promptness.  
    
 # References  
 
