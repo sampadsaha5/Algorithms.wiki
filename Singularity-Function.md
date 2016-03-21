@@ -235,10 +235,8 @@ Out [] :
 ⎩    0            for x > 5 
 ```  
   
-- _**Rename simplify**_ :- There have been issues like [#7716](https://github.com/sympy/sympy/issues/7716) and [#8798](https://github.com/sympy/sympy/issues/8798), which are being raised because of the simplify method in instance of `DiracDelta`. It needed to be renamed since it doesn't match the API of the usual simplify function existing in Sympy. 
- 
-_**TODO**_ 
-   
+- _**Rename simplify**_ :- There have been issues like [#7716](https://github.com/sympy/sympy/issues/7716) and [#8798](https://github.com/sympy/sympy/issues/8798), which are being raised because of the simplify method in instance of `DiracDelta`. It needed to be renamed since it doesn't match the API of the usual simplify function existing in Sympy.   
+     
     
   
 ### Phase 2 : Implementation of SingularityFunction  
@@ -384,20 +382,20 @@ I would like to create an another module `beam_bending` which would be dealing w
   
       - `Length`, `Young's Modulus`, `Moment of Inertia`  : The length, Young's Modulus, Moment of Inertia of the a beam object would be stored respectively. By default, these attribute will hold values `l`, `E`, `I` respectively.   
     
-      - `Apply()`  : This method would be applying the loads, passed as an argument, on the beam objects. It will be using `*args` to take variable number of loads as input . This would store all the applied loads in the form of Singularity Functions by creating object attributes dynamically.  
+      - `Apply()`  : This method would be applying the loads, passed as an argument, on the beam objects. It will be using `*args` to take variable number of loads as input . This would store all the applied loads in the form of Singularity Functions by creating a beam object attribute dynamically. The attribute would contain each and every load applied on the beam. If at any location the load is represented as a Moment, it will be stored as a doublet function.    
 
-      - `BoundaryConditions()` : _**TODO**_
-  
-     
-      - `LoadDistribution()` : Using the stored load functions produced by `apply()` method, this method would combine all those load functions into a single expression and will output it as the load distribution function in the form of Singularity Functions.  
+      - `BoundaryConditions()` : This method would take up the initial conditions or the boundary conditions for adding constants of integration while integrating any function and to solve for them. It would take inputs in the form of python dictionary as arguments mentioning the slope or deflection of a beam at a particular location.  
+The input format would be like : **_`BoundaryConditions({v(0) : 0, v.diff(0) : 1})`_**.  by default:-  
+    
+      - `LoadDistribution()` : Using the stored load functions produced by `apply()` method, this method would combine and simplify all those load functions into a single expression and will output it as the load distribution function in the form of Singularity Functions. 
 
       - `ShearForce()` : Integrating the `LoadDistribution()` , this method would output the shear force function in the form of Singularity Functions.  
    
-      - `BendingMoment()` : Evaluating `-1*integrate(ShearForce())`, this method would output the bending moment function in the form of Singularity Functions.   
+      - `BendingMoment()` : Evaluating `-1*ShearForce().integrate()`, this method would output the bending moment function in the form of Singularity Functions.   
    
-      - `Slope()` : Evaluating `1/(E*I)*integrate(BendingMoment())`, this method would output the slope function in the form of Singularity Functions.   
+      - `Slope()` : This method would check the Boundary Condition object attribute. Depending on the values of that attribute this method would evaluate `1/(E*I)*BendingMoment().integrate()` and add the constant of integration. Further it would solve for that constant if possible  else it would output the slope function in the form of Singularity Functions keeping the constant in that expression.   
    
-      - `Deflection()` : Integrating the `Slope()`, this method would output the deflection curve in the form of Singularity Functions.   
+      - `Deflection()` : Implementation of this method is almost similar to `Slope()`. Depending on the values of the attribute that stores the boundary condition this method would integrate the `Slope()` and add the constant of integration. This method would output the deflection curve in the form of Singularity Functions along with the value of the constant, if possible, else output expression would have the constants in it.   
    
   
 - **_`DistributedLoad`_** : This class would be used to create a distributed load object by taking the starting and ending point along with the value of that applied load as inputs as tuples. Attributes of this class will be : 
